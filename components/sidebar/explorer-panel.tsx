@@ -390,7 +390,7 @@ export function ExplorerPanel() {
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Filter files…"
             aria-label="Filter files"
-            className="focus-ring h-11 w-full rounded-lg border border-line bg-canvas pl-8 pr-8 text-[12.5px] text-ink placeholder:text-faint"
+            className="focus-ring h-11 w-full rounded-lg border border-line bg-canvas pl-8 pr-11 text-[12.5px] text-ink placeholder:text-faint"
             spellCheck={false}
             autoCapitalize="none"
           />
@@ -399,7 +399,7 @@ export function ExplorerPanel() {
               type="button"
               aria-label="Clear filter"
               onClick={() => setQuery("")}
-              className="focus-ring absolute right-1 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-md text-muted hover:bg-raised"
+              className="focus-ring absolute right-0 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-md text-muted hover:bg-raised"
             >
               <X className="h-3.5 w-3.5" />
             </button>
@@ -453,14 +453,14 @@ export function ExplorerPanel() {
         )}
       </div>
 
-      <div className="flex h-8 shrink-0 items-center justify-between border-t border-line px-3 text-[10px] text-faint">
+      <div className="flex h-12 shrink-0 items-center justify-between border-t border-line px-3 text-[10px] text-faint">
         <span>
           {fileCount} file{fileCount === 1 ? "" : "s"}
         </span>
         <button
           type="button"
           onClick={() => uploadRef.current?.click()}
-          className="focus-ring flex h-7 items-center gap-1 rounded px-1.5 hover:text-ink"
+          className="focus-ring flex h-11 items-center gap-1 rounded px-2.5 hover:text-ink"
         >
           <Upload className="h-3 w-3" />
           Upload

@@ -76,7 +76,11 @@ export function buildContextMessage(context: AiChatContext): string {
   return `## Workspace context (automatically attached)\n\n${parts.join("\n\n")}`;
 }
 
-export function buildFallbackReply(prompt: string, context: AiChatContext): string {
+export function buildFallbackReply(
+  prompt: string,
+  context: AiChatContext,
+  options: { reason?: "offline" | "provider-error" } = {},
+): string {
   const lower = prompt.toLowerCase();
   const file = context.activePath;
   const content = context.activeContent ?? "";
@@ -84,9 +88,15 @@ export function buildFallbackReply(prompt: string, context: AiChatContext): stri
   const firstMeaningful = lines.findIndex((line) => line.trim().length > 0);
   const anchor = firstMeaningful >= 0 ? lines[firstMeaningful] : "";
 
-  const offNote =
-    "> **Offline assistant mode** — no `OPENROUTER_API_KEY` or `GEMINI_API_KEY` is configured. " +
-    "Set one in `.env.local` to enable real streaming answers. Below is a local demonstration of the diff engine.";
+  const providerError = options.reason === "provider-error";
+  const offNote = providerError
+    ? "> **AI provider unavailable** — the request failed, so the local demonstration " +
+      "assistant answered instead. The provider error is shown above; retry when it recovers."
+    : "> **Offline assistant mode** — no `OPENROUTER_API_KEY` or `GEMINI_API_KEY` is configured. " +
+      "Set one in `.env.local` to enable real streaming answers. Below is a local demonstration of the diff engine.";
+  const closingNote = providerError
+    ? "Retry the request once the AI provider is available again."
+    : "Connect an AI provider key for full codebase-aware changes.";
 
   if (!file || !anchor) {
     return `${offNote}
@@ -104,10 +114,10 @@ FILE: ${file}
 ${anchor}
 =======
 ${anchor}
-${commentPrefix(file)} AI diagnostics: this file is loaded
+${commentLine(file, "AI diagnostics: this file is loaded")}
 >>>>>>> REPLACE
 
-Open **Run** to watch the console output. Configure an AI key for deeper error analysis.`;
+Open **Run** to watch the console output. ${closingNote}`;
   }
 
   return `${offNote}
@@ -121,18 +131,18 @@ FILE: ${file}
 ${anchor}
 =======
 ${anchor}
-${commentPrefix(file)} Fluixide AI note: ${prompt.trim().replace(/\n/g, " ").slice(0, 120)}
+${commentLine(file, `Fluixide AI note: ${prompt.trim().replace(/\n/g, " ").slice(0, 120)}`)}
 >>>>>>> REPLACE
 
-Connect an AI provider key for full codebase-aware changes.`;
+${closingNote}`;
 }
 
-function commentPrefix(path: string): string {
+function commentLine(path: string, text: string): string {
   const ext = path.split(".").pop()?.toLowerCase();
-  if (["py", "sh", "yml", "yaml", "toml"].includes(ext ?? "")) return "#";
-  if (["html", "xml", "svg", "md"].includes(ext ?? "")) return "<!-- -->";
-  if (["css", "scss"].includes(ext ?? "")) return "/* */";
-  return "//";
+  if (["html", "xml", "svg", "md"].includes(ext ?? "")) return `<!-- ${text} -->`;
+  if (["css", "scss"].includes(ext ?? "")) return `/* ${text} */`;
+  if (["py", "sh", "yml", "yaml", "toml"].includes(ext ?? "")) return `# ${text}`;
+  return `// ${text}`;
 }
 
 export function buildMockCommitMessage(paths: string[], instruction?: string): string {

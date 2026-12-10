@@ -341,7 +341,7 @@ export function SourceControlPanel() {
                 <button
                   type="button"
                   onClick={openTargetDialog}
-                  className="focus-ring block w-full truncate rounded text-left text-[12px] font-medium text-ink hover:underline"
+                  className="focus-ring flex min-h-11 w-full items-center truncate rounded text-left text-[12px] font-medium text-ink hover:underline"
                   title={project?.githubRepo ?? ""}
                 >
                   {project?.githubRepo}
@@ -349,7 +349,7 @@ export function SourceControlPanel() {
                 <button
                   type="button"
                   onClick={openTargetDialog}
-                  className="focus-ring flex items-center gap-1 rounded text-[10.5px] text-muted hover:text-ink"
+                  className="focus-ring flex min-h-11 items-center gap-1 rounded px-1 text-[10.5px] text-muted hover:text-ink"
                 >
                   <GitBranch className="h-3 w-3" />
                   {project?.githubBranch || "main"}
@@ -384,7 +384,7 @@ export function SourceControlPanel() {
                 type="button"
                 onClick={() => setPullConfirm(true)}
                 disabled={pulling}
-                className="focus-ring flex h-9 flex-1 items-center justify-center gap-1.5 rounded-lg border border-line text-[11px] font-medium text-muted hover:bg-raised hover:text-ink disabled:opacity-50"
+                className="focus-ring flex h-11 flex-1 items-center justify-center gap-1.5 rounded-lg border border-line text-[11px] font-medium text-muted hover:bg-raised hover:text-ink disabled:opacity-50"
               >
                 {pulling ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <ArrowDownToLine className="h-3.5 w-3.5" />}
                 Pull
@@ -392,7 +392,7 @@ export function SourceControlPanel() {
               <button
                 type="button"
                 onClick={openTargetDialog}
-                className="focus-ring flex h-9 flex-1 items-center justify-center gap-1.5 rounded-lg border border-line text-[11px] font-medium text-muted hover:bg-raised hover:text-ink"
+                className="focus-ring flex h-11 flex-1 items-center justify-center gap-1.5 rounded-lg border border-line text-[11px] font-medium text-muted hover:bg-raised hover:text-ink"
               >
                 <GitBranch className="h-3.5 w-3.5" />
                 Branch
@@ -412,7 +412,7 @@ export function SourceControlPanel() {
               title="Generate with AI"
               onClick={() => void generateMessage()}
               disabled={generating || changes.length === 0}
-              className="focus-ring flex h-9 w-9 items-center justify-center rounded-lg text-accent hover:bg-raised disabled:opacity-40"
+              className="focus-ring flex h-11 w-11 items-center justify-center rounded-lg text-accent hover:bg-raised disabled:opacity-40"
             >
               {generating ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
             </button>
@@ -446,7 +446,7 @@ export function SourceControlPanel() {
               href={lastCommit.url}
               target="_blank"
               rel="noreferrer noopener"
-              className="mt-2 flex min-h-9 items-center justify-center gap-1.5 rounded-lg border border-success/25 bg-success/10 px-2 text-[11px] font-medium text-success"
+              className="mt-2 flex min-h-11 items-center justify-center gap-1.5 rounded-lg border border-success/25 bg-success/10 px-2 text-[11px] font-medium text-success"
             >
               Pushed {lastCommit.sha}
               <ExternalLink className="h-3 w-3" />
@@ -471,7 +471,7 @@ export function SourceControlPanel() {
                 type="button"
                 title="Refresh changes"
                 aria-label="Refresh changes"
-                className="focus-ring flex h-8 w-8 items-center justify-center rounded-md text-faint hover:bg-raised hover:text-ink"
+                className="focus-ring flex h-11 w-11 items-center justify-center rounded-md text-faint hover:bg-raised hover:text-ink"
                 onClick={() => setExpanded(new Set())}
               >
                 <RefreshCw className="h-3.5 w-3.5" />
@@ -636,7 +636,7 @@ export function SourceControlPanel() {
                     setStoredToken(null);
                     toast.success("Saved token removed");
                   }}
-                  className="focus-ring shrink-0 rounded px-1.5 py-0.5 text-[10.5px] text-danger hover:bg-danger/10"
+                  className="focus-ring flex min-h-11 shrink-0 items-center rounded px-2.5 text-[10.5px] text-danger hover:bg-danger/10"
                 >
                   Remove saved
                 </button>

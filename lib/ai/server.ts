@@ -19,7 +19,7 @@ export function resolveProvider(requested?: string): ResolvedProvider | null {
     if (geminiKey) {
       return {
         name: "gemini",
-        model: requestedModel === "gemini-auto" ? process.env.GEMINI_MODEL || "gemini-2.0-flash" : requestedModel,
+        model: requestedModel === "gemini-auto" ? process.env.GEMINI_MODEL || "gemini-3.8-flash" : requestedModel,
         apiKey: geminiKey,
       };
     }
@@ -43,7 +43,7 @@ export function resolveProvider(requested?: string): ResolvedProvider | null {
   if (geminiKey) {
     return {
       name: "gemini",
-      model: requestedModel || process.env.GEMINI_MODEL || "gemini-2.0-flash",
+      model: requestedModel || process.env.GEMINI_MODEL || "gemini-3.8-flash",
       apiKey: geminiKey,
     };
   }

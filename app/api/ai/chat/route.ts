@@ -100,8 +100,8 @@ export async function POST(request: Request) {
           closed = true;
         }
       };
-      const emitFallback = async () => {
-        const chunks = fallbackReply.match(/[\s\S]{1,60}/g) ?? [fallbackReply];
+      const emitFallback = async (reply: string) => {
+        const chunks = reply.match(/[\s\S]{1,60}/g) ?? [reply];
         for (const chunk of chunks) {
           if (request.signal.aborted || closed) return;
           send({ text: chunk });
@@ -118,7 +118,7 @@ export async function POST(request: Request) {
         });
 
         if (!provider) {
-          await emitFallback();
+          await emitFallback(fallbackReply);
         } else {
           let received = false;
           try {
@@ -130,11 +130,12 @@ export async function POST(request: Request) {
           } catch (error) {
             if (request.signal.aborted) return;
             const message = error instanceof Error ? error.message : "Unknown provider error";
-            send({
-              error: message,
-              text: `> **AI provider error** — ${message}\n\nFalling back to the local assistant:\n\n`,
-            });
-            await emitFallback();
+            send({ error: message });
+            await emitFallback(
+              buildFallbackReply(lastUser?.content ?? "", context, {
+                reason: "provider-error",
+              }),
+            );
           }
         }
       } catch (error) {

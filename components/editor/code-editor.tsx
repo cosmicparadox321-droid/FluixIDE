@@ -168,8 +168,15 @@ export function CodeEditor({
             if (update.selectionSet || update.docChanged) {
               const sel = update.state.selection.main;
               const text = update.state.sliceDoc(sel.from, sel.to);
+              const line = update.state.doc.lineAt(sel.from);
               setEditorSelection(text);
-              onSelectionRef.current?.({ text, from: sel.from, to: sel.to });
+              onSelectionRef.current?.({
+                text,
+                from: sel.from,
+                to: sel.to,
+                line: line.number,
+                column: sel.from - line.from + 1,
+              });
             }
           }),
         ],

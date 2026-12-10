@@ -22,7 +22,7 @@ export const buttonStyles = (variant: ButtonVariant = "secondary", size: ButtonS
       "border border-line bg-transparent text-ink hover:bg-raised active:bg-raised",
     variant === "ghost" && "text-muted hover:bg-raised hover:text-ink active:bg-raised",
     variant === "danger" && "bg-danger text-white hover:brightness-105 active:brightness-95",
-    size === "sm" && "h-9 min-h-9 rounded-lg px-3 text-[13px]",
+    size === "sm" && "h-11 min-h-11 rounded-lg px-3 text-[13px]",
     size === "md" && "h-11 min-h-11 px-3.5 text-[13.5px]",
     size === "lg" && "h-12 min-h-12 px-5 text-[14.5px]",
     size === "icon" && "h-11 w-11 min-h-11 min-w-11 p-0",

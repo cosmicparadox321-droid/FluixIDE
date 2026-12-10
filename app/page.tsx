@@ -421,7 +421,7 @@ export default function DashboardPage() {
             </p>
             <Link
               href="/login"
-              className="focus-ring inline-flex h-10 items-center justify-center gap-1.5 self-start rounded-lg border border-line px-3 text-[12.5px] font-medium text-ink hover:bg-raised"
+              className="focus-ring inline-flex h-11 items-center justify-center gap-1.5 self-start rounded-lg border border-line px-3 text-[12.5px] font-medium text-ink hover:bg-raised"
             >
               Sign in
               <ArrowRight className="h-3.5 w-3.5" />

@@ -139,7 +139,7 @@ export function ImportRepoDialog({
             <button
               type="button"
               onClick={() => setShowToken((value) => !value)}
-              className="focus-ring shrink-0 rounded-lg px-2 py-1 text-[12px] font-medium text-accent hover:bg-raised"
+              className="focus-ring min-h-11 shrink-0 rounded-lg px-3 text-[12px] font-medium text-accent hover:bg-raised"
             >
               {showToken ? "Hide" : "Use token"}
             </button>

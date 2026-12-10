@@ -341,10 +341,13 @@ export async function saveMessagesBulk(messages: ChatMessage[]): Promise<void> {
   );
 }
 
-export function subscribeToFiles(
+export async function subscribeToFiles(
   projectId: string,
   onChange: (file: FileRecord | null, eventType: string) => void,
-): RealtimeChannel | null {
+): Promise<RealtimeChannel | null> {
+  // Realtime is only meaningful for a signed-in user; guests are local-only.
+  const backend = await resolveBackend();
+  if (!backend) return null;
   const supabase = getSupabase();
   if (!supabase) return null;
   const channel = supabase

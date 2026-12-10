@@ -247,7 +247,7 @@ export function EditReview({
         <button
           type="button"
           onClick={() => setStates({})}
-          className="focus-ring mx-auto flex h-8 items-center gap-1 rounded-md px-2 text-[10.5px] text-faint hover:text-ink"
+          className="focus-ring mx-auto flex h-11 items-center gap-1 rounded-md px-2 text-[10.5px] text-faint hover:text-ink"
         >
           {resolvedCount > 0 ? <ChevronUp className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />}
           Reset review state

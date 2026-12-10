@@ -200,7 +200,7 @@ export default function LoginPage() {
                     setNotice(null);
                   }}
                   className={cn(
-                    "focus-ring h-10 rounded-lg text-[13px] font-medium transition-colors",
+                    "focus-ring h-11 rounded-lg text-[13px] font-medium transition-colors",
                     mode === tab.key
                       ? "bg-surface text-ink shadow-sm"
                       : "text-muted hover:text-ink",

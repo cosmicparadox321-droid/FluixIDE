@@ -76,7 +76,7 @@ function AssistantBubble({
             aria-label="Copy response"
             title="Copy response"
             onClick={() => onCopy(message.content)}
-            className="focus-ring ml-auto flex h-9 w-9 items-center justify-center rounded-lg text-faint opacity-70 transition-opacity hover:bg-raised hover:text-ink focus:opacity-100 lg:opacity-0 lg:group-hover:opacity-100"
+            className="focus-ring ml-auto flex h-11 w-11 items-center justify-center rounded-lg text-faint opacity-70 transition-opacity hover:bg-raised hover:text-ink focus:opacity-100 lg:opacity-0 lg:group-hover:opacity-100"
           >
             <Copy className="h-3.5 w-3.5" />
           </button>
@@ -302,7 +302,7 @@ export function AIChatPanel() {
             type="button"
             aria-label="Dismiss provider error"
             onClick={clearStreamError}
-            className="focus-ring flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-muted hover:bg-raised"
+            className="focus-ring flex h-11 w-11 shrink-0 items-center justify-center rounded-md text-muted hover:bg-raised"
           >
             <X className="h-3.5 w-3.5" />
           </button>

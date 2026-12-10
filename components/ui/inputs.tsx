@@ -74,17 +74,21 @@ export function Switch({
       aria-checked={checked}
       aria-label={label}
       onClick={() => onChange(!checked)}
-      className={cn(
-        "focus-ring relative h-7 w-12 shrink-0 rounded-full border transition-colors",
-        checked ? "border-accent/40 bg-accent" : "border-line bg-raised",
-      )}
+      className="focus-ring flex h-11 w-12 shrink-0 items-center"
     >
       <span
         className={cn(
-          "absolute top-0.5 h-[22px] w-[22px] rounded-full bg-white shadow-sm transition-transform",
-          checked ? "translate-x-[22px]" : "translate-x-0.5",
+          "relative block h-7 w-12 rounded-full border transition-colors",
+          checked ? "border-accent/40 bg-accent" : "border-line bg-raised",
         )}
-      />
+      >
+        <span
+          className={cn(
+            "absolute top-0.5 h-[22px] w-[22px] rounded-full bg-white shadow-sm transition-transform",
+            checked ? "translate-x-[22px]" : "translate-x-0.5",
+          )}
+        />
+      </span>
     </button>
   );
 }

@@ -727,14 +727,23 @@ export const useWorkspace = create<WorkspaceState>((set, get) => ({
     get().stopRealtime();
     const project = get().project;
     if (!project) return;
-    const channel = subscribeToFiles(project.id, (file, eventType) => {
-      get().applyRemoteFile(file, eventType);
-    });
-    if (channel) {
+    let cancelled = false;
+    realtimeCleanup = () => {
+      cancelled = true;
+    };
+    void subscribeToFiles(project.id, (file, eventType) => {
+      if (!cancelled) get().applyRemoteFile(file, eventType);
+    }).then((channel) => {
+      if (!channel) return;
+      if (cancelled) {
+        void channel.unsubscribe();
+        return;
+      }
       realtimeCleanup = () => {
+        cancelled = true;
         void channel.unsubscribe();
       };
-    }
+    });
   },
 
   stopRealtime: () => {
@@ -896,7 +905,7 @@ export const useWorkspace = create<WorkspaceState>((set, get) => ({
       template: current.project?.template,
       activePath: current.activePath,
       activeContent: activeFile?.content ?? null,
-      selection: selection?.text || null,
+      selection: selection || null,
       pinnedFiles,
       pinnedPaths: current.pinnedPaths,
       tree: treeContext(current.files),
@@ -953,7 +962,6 @@ export const useWorkspace = create<WorkspaceState>((set, get) => ({
             }
             if (data.error) {
               providerError = data.error;
-              set({ streamError: data.error });
             }
             if (data.text) {
               assembled += data.text;
@@ -995,7 +1003,11 @@ export const useWorkspace = create<WorkspaceState>((set, get) => ({
       });
       void saveMessage(assistantMessage);
     } else {
-      set({ streaming: false, streamDraft: "" });
+      set({
+        streaming: false,
+        streamDraft: "",
+        ...(providerError ? { streamError: providerError } : {}),
+      });
       if (providerError) toast.error(providerError);
     }
   },

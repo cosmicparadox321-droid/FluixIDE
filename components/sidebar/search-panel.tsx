@@ -207,7 +207,7 @@ export function SearchPanel() {
               const isCollapsed = collapsedFiles.has(path);
               return (
                 <div key={path} className="mb-1">
-                  <div className="flex min-h-10 items-center gap-1 rounded-lg px-1 hover:bg-raised/60">
+                  <div className="flex min-h-11 items-center gap-1 rounded-lg px-1 hover:bg-raised/60">
                     <button
                       type="button"
                       onClick={() =>
@@ -218,7 +218,7 @@ export function SearchPanel() {
                           return next;
                         })
                       }
-                      className="focus-ring flex h-9 w-7 shrink-0 items-center justify-center rounded text-muted"
+                      className="focus-ring flex h-11 w-11 shrink-0 items-center justify-center rounded text-muted"
                       aria-label={isCollapsed ? "Expand file results" : "Collapse file results"}
                     >
                       <ChevronRight
@@ -231,7 +231,7 @@ export function SearchPanel() {
                         const first = matches[0];
                         jump(path, first.line, first.column);
                       }}
-                      className="focus-ring flex h-9 min-w-0 flex-1 items-center gap-2 text-left"
+                      className="focus-ring flex h-11 min-w-0 flex-1 items-center gap-2 text-left"
                     >
                       <span className="min-w-0 flex-1 truncate font-mono text-[11.5px] text-ink">{path}</span>
                       <span className="rounded-full bg-raised px-1.5 py-0.5 text-[9.5px] text-muted">
@@ -246,7 +246,7 @@ export function SearchPanel() {
                           key={`${match.line}-${match.column}-${index}`}
                           type="button"
                           onClick={() => jump(match.path, match.line, match.column)}
-                          className="focus-ring flex min-h-10 w-full items-start gap-2 rounded-lg py-1.5 pl-6 pr-2 text-left hover:bg-raised/60"
+                          className="focus-ring flex min-h-11 w-full items-start gap-2 rounded-lg py-1.5 pl-6 pr-2 text-left hover:bg-raised/60"
                         >
                           <span className="w-7 shrink-0 pt-0.5 text-right font-mono text-[10px] text-faint">
                             {match.line}

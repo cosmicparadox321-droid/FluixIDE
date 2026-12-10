@@ -105,7 +105,7 @@ export function AIContextPanel() {
                 onClick={() => {
                   for (const path of [...pinnedPaths]) togglePin(path);
                 }}
-                className="focus-ring flex h-8 items-center rounded-md px-1.5 text-[10.5px] text-faint hover:bg-raised hover:text-ink"
+                className="focus-ring flex h-11 items-center rounded-md px-2.5 text-[10.5px] text-faint hover:bg-raised hover:text-ink"
               >
                 Clear all
               </button>
@@ -189,7 +189,7 @@ export function AIContextPanel() {
                 setRightPanel("ai");
                 setMobileView("ai");
               }}
-              className="focus-ring flex h-9 items-center gap-1 rounded-lg px-2 text-[11px] font-medium text-accent hover:bg-raised"
+              className="focus-ring flex h-11 items-center gap-1 rounded-lg px-2.5 text-[11px] font-medium text-accent hover:bg-raised"
             >
               <MessageSquarePlus className="h-3.5 w-3.5" />
               New

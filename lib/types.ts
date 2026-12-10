@@ -96,6 +96,8 @@ export interface EditorSelection {
   text: string;
   from: number;
   to: number;
+  line?: number;
+  column?: number;
 }
 
 export interface GitHubRepoInfo {

@@ -107,7 +107,7 @@ export function PreviewPane({ files, onFixWithAI }: PreviewPaneProps) {
             aria-pressed={device === "desktop"}
             onClick={() => setDevice("desktop")}
             className={cn(
-              "focus-ring flex h-9 w-9 items-center justify-center rounded-md transition-colors",
+              "focus-ring flex h-11 w-11 items-center justify-center rounded-md transition-colors",
               device === "desktop" ? "bg-surface text-ink shadow-sm" : "text-muted hover:text-ink",
             )}
           >
@@ -119,7 +119,7 @@ export function PreviewPane({ files, onFixWithAI }: PreviewPaneProps) {
             aria-pressed={device === "mobile"}
             onClick={() => setDevice("mobile")}
             className={cn(
-              "focus-ring flex h-9 w-9 items-center justify-center rounded-md transition-colors",
+              "focus-ring flex h-11 w-11 items-center justify-center rounded-md transition-colors",
               device === "mobile" ? "bg-surface text-ink shadow-sm" : "text-muted hover:text-ink",
             )}
           >
@@ -131,7 +131,7 @@ export function PreviewPane({ files, onFixWithAI }: PreviewPaneProps) {
           aria-label="Reload preview"
           title="Reload preview"
           onClick={reload}
-          className="focus-ring flex h-9 w-9 items-center justify-center rounded-lg text-muted hover:bg-raised hover:text-ink"
+          className="focus-ring flex h-11 w-11 items-center justify-center rounded-lg text-muted hover:bg-raised hover:text-ink"
         >
           <RefreshCw className="h-4 w-4" />
         </button>
@@ -149,7 +149,7 @@ export function PreviewPane({ files, onFixWithAI }: PreviewPaneProps) {
           onClick={() => setConsoleOpen((open) => !open)}
           aria-expanded={consoleOpen}
           className={cn(
-            "focus-ring flex h-9 shrink-0 items-center gap-1.5 rounded-lg px-2 text-[11.5px] font-medium transition-colors",
+            "focus-ring flex h-11 shrink-0 items-center gap-1.5 rounded-lg px-2.5 text-[11.5px] font-medium transition-colors",
             consoleOpen ? "bg-raised text-ink" : "text-muted hover:bg-raised hover:text-ink",
           )}
         >
@@ -206,7 +206,7 @@ export function PreviewPane({ files, onFixWithAI }: PreviewPaneProps) {
 
         {consoleOpen ? (
           <div className="flex h-[38%] min-h-[150px] max-h-[300px] shrink-0 flex-col border-t border-line bg-surface">
-            <div className="flex h-9 shrink-0 items-center gap-2 border-b border-line px-3">
+            <div className="flex h-12 shrink-0 items-center gap-2 border-b border-line px-3">
               <Terminal className="h-3.5 w-3.5 text-muted" />
               <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-muted">
                 Console
@@ -218,7 +218,7 @@ export function PreviewPane({ files, onFixWithAI }: PreviewPaneProps) {
                 <button
                   type="button"
                   onClick={clearConsole}
-                  className="focus-ring flex h-8 items-center gap-1 rounded-md px-2 text-[10.5px] text-muted hover:bg-raised hover:text-ink"
+                  className="focus-ring flex h-11 items-center gap-1 rounded-md px-2 text-[10.5px] text-muted hover:bg-raised hover:text-ink"
                 >
                   <Eraser className="h-3.5 w-3.5" />
                   Clear
@@ -266,7 +266,7 @@ export function PreviewPane({ files, onFixWithAI }: PreviewPaneProps) {
                       <button
                         type="button"
                         onClick={() => fixError(entry)}
-                        className="focus-ring -my-0.5 flex shrink-0 items-center gap-1 rounded-md border border-accent/25 bg-accent-soft px-1.5 py-0.5 text-[10px] font-medium text-accent hover:brightness-105"
+                        className="focus-ring -my-0.5 flex min-h-11 shrink-0 items-center gap-1 rounded-md border border-accent/25 bg-accent-soft px-2.5 py-0.5 text-[10px] font-medium text-accent hover:brightness-105"
                       >
                         <Sparkles className="h-3 w-3" />
                         Fix with AI

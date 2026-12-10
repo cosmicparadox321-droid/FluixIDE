@@ -3,6 +3,7 @@
 import { useCallback, type CSSProperties } from "react";
 import { useWorkspace } from "@/store/workspace";
 import { useVisualViewport } from "@/hooks/use-visual-viewport";
+import { useMediaQuery } from "@/hooks/use-media-query";
 import { Sidebar } from "@/components/sidebar/sidebar";
 import { AIChatPanel } from "@/components/ai/chat-panel";
 import { PreviewPane } from "@/components/preview/preview-pane";
@@ -26,6 +27,7 @@ export function WorkspaceShell() {
   const sendMessage = useWorkspace((state) => state.sendMessage);
 
   const viewport = useVisualViewport();
+  const isDesktop = useMediaQuery("(min-width: 1024px)");
 
   const shellStyle: CSSProperties | undefined =
     viewport.height > 0
@@ -56,67 +58,69 @@ export function WorkspaceShell() {
       <WorkspaceHeader />
 
       <main className="flex min-h-0 flex-1 overflow-hidden">
-        <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden lg:hidden">
-          {mobileView === "files" ? <Sidebar /> : null}
-          {mobileView === "code" ? <EditorPane /> : null}
-          {mobileView === "ai" ? <AIChatPanel /> : null}
-          {mobileView === "run" ? (
-            <PreviewPane files={files} onFixWithAI={fixWithAI} />
-          ) : null}
-        </div>
+        {!isDesktop ? (
+          <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
+            {mobileView === "files" ? <Sidebar /> : null}
+            {mobileView === "code" ? <EditorPane /> : null}
+            {mobileView === "ai" ? <AIChatPanel /> : null}
+            {mobileView === "run" ? (
+              <PreviewPane files={files} onFixWithAI={fixWithAI} />
+            ) : null}
+          </div>
+        ) : (
+          <div className="flex min-h-0 min-w-0 flex-1 overflow-hidden">
+            {sidebarOpen ? (
+              <>
+                <aside
+                  style={{ width: sidebarWidth }}
+                  className="flex min-h-0 shrink-0 flex-col overflow-hidden border-r border-line bg-surface"
+                >
+                  <Sidebar />
+                </aside>
+                <ResizeHandle
+                  side="left"
+                  label="Resize sidebar"
+                  value={sidebarWidth}
+                  min={220}
+                  max={420}
+                  defaultValue={288}
+                  onChange={setSidebarWidth}
+                />
+              </>
+            ) : null}
 
-        <div className="hidden min-h-0 min-w-0 flex-1 overflow-hidden lg:flex">
-          {sidebarOpen ? (
-            <>
-              <aside
-                style={{ width: sidebarWidth }}
-                className="flex min-h-0 shrink-0 flex-col overflow-hidden border-r border-line bg-surface"
-              >
-                <Sidebar />
-              </aside>
-              <ResizeHandle
-                side="left"
-                label="Resize sidebar"
-                value={sidebarWidth}
-                min={220}
-                max={420}
-                defaultValue={288}
-                onChange={setSidebarWidth}
-              />
-            </>
-          ) : null}
+            <section className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
+              <EditorPane />
+            </section>
 
-          <section className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
-            <EditorPane />
-          </section>
-
-          {rightPanel ? (
-            <>
-              <ResizeHandle
-                side="right"
-                label="Resize assistant panel"
-                value={rightWidth}
-                min={300}
-                max={560}
-                defaultValue={380}
-                onChange={setRightWidth}
-              />
-              <aside
-                style={{ width: rightWidth }}
-                className="flex min-h-0 shrink-0 flex-col overflow-hidden bg-surface"
-              >
-                {rightPanel === "ai" ? (
-                  <AIChatPanel />
-                ) : (
-                  <PreviewPane files={files} onFixWithAI={fixWithAI} />
-                )}
-              </aside>
-            </>
-          ) : null}
-        </div>
+            {rightPanel ? (
+              <>
+                <ResizeHandle
+                  side="right"
+                  label="Resize assistant panel"
+                  value={rightWidth}
+                  min={300}
+                  max={560}
+                  defaultValue={380}
+                  onChange={setRightWidth}
+                />
+                <aside
+                  style={{ width: rightWidth }}
+                  className="flex min-h-0 shrink-0 flex-col overflow-hidden bg-surface"
+                >
+                  {rightPanel === "ai" ? (
+                    <AIChatPanel />
+                  ) : (
+                    <PreviewPane files={files} onFixWithAI={fixWithAI} />
+                  )}
+                </aside>
+              </>
+            ) : null}
+          </div>
+        )}
       </main>
 
-      <MobileNav hidden={viewport.keyboardOpen} />
+      {!isDesktop ? <MobileNav hidden={viewport.keyboardOpen} /> : null}
     </div>
   );
 }

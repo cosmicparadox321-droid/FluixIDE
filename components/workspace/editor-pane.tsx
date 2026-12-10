@@ -14,7 +14,6 @@ import { useWorkspace } from "@/store/workspace";
 import { CodeEditor } from "@/components/editor/code-editor";
 import { AccessoryBar } from "@/components/editor/accessory-bar";
 import { Button } from "@/components/ui/button";
-import { getEditorView } from "@/lib/editor-bridge";
 import { basename, clamp, cn, languageLabel } from "@/lib/utils";
 
 interface CursorPosition {
@@ -117,7 +116,7 @@ export function EditorPane() {
               <div
                 key={file.path}
                 className={cn(
-                  "flex h-9 shrink-0 items-center rounded-lg border transition-colors",
+                  "flex h-11 shrink-0 items-center rounded-lg border transition-colors",
                   isActive
                     ? "border-line bg-surface text-ink shadow-sm"
                     : "border-transparent text-muted",
@@ -128,7 +127,7 @@ export function EditorPane() {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => openFile(file.path)}
-                  className="focus-ring flex h-9 min-w-0 items-center gap-1.5 rounded-l-lg pl-2.5 pr-1 text-[12.5px] font-medium"
+                  className="focus-ring flex h-11 min-w-0 items-center gap-1.5 rounded-l-lg pl-2.5 pr-1 text-[12.5px] font-medium"
                   title={file.path}
                 >
                   {isDirty ? (
@@ -143,7 +142,7 @@ export function EditorPane() {
                     event.stopPropagation();
                     closeTab(file.path);
                   }}
-                  className="focus-ring mr-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-faint transition-colors hover:bg-raised hover:text-ink"
+                  className="focus-ring mr-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-md text-faint transition-colors hover:bg-raised hover:text-ink"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>
@@ -155,7 +154,7 @@ export function EditorPane() {
             aria-label="Open files"
             title="Open files"
             onClick={openExplorer}
-            className="focus-ring flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-muted hover:bg-raised hover:text-ink"
+            className="focus-ring flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-muted hover:bg-raised hover:text-ink"
           >
             <Plus className="h-4 w-4" />
           </button>
@@ -167,7 +166,7 @@ export function EditorPane() {
             title={pinned ? "Unpin from AI context" : "Pin to AI context"}
             onClick={() => togglePin(activePath)}
             className={cn(
-              "focus-ring mx-1.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition-colors",
+              "focus-ring mx-1.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-lg transition-colors",
               pinned
                 ? "bg-accent-soft text-accent"
                 : "text-muted hover:bg-raised hover:text-ink",
@@ -191,12 +190,9 @@ export function EditorPane() {
               tabSize={settings.tabSize}
               onChange={(value) => updateFile(activeFile.path, value)}
               onSelectionChange={(selection) => {
-                const view = getEditorView();
-                if (!view) return;
-                const line = view.state.doc.lineAt(selection.from);
                 setCursor({
-                  line: line.number,
-                  column: selection.from - line.from + 1,
+                  line: selection.line ?? 1,
+                  column: selection.column ?? 1,
                 });
               }}
               onSave={() => {

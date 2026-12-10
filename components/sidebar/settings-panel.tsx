@@ -35,7 +35,7 @@ const AI_MODELS = [
   { value: "auto", label: "Auto — best available" },
   { value: "openai/gpt-4o-mini", label: "OpenAI · GPT-4o mini" },
   { value: "anthropic/claude-3.5-sonnet", label: "Anthropic · Claude 3.5 Sonnet" },
-  { value: "gemini-2.0-flash", label: "Google · Gemini 2.0 Flash" },
+  { value: "gemini-3.8-flash", label: "Google · Gemini 3.8 Flash" },
   { value: "gemini-auto", label: "Google · Gemini (server default)" },
 ];
 
@@ -272,7 +272,7 @@ export function SettingsPanel() {
                   onChange={(event) =>
                     updateSettings({ fontSize: Number(event.target.value) })
                   }
-                  className="min-w-0 flex-1"
+                  className="h-11 min-w-0 flex-1"
                   aria-label="Editor font size"
                 />
                 <button
