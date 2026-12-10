@@ -1,0 +1,313 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --canvas: 247 248 250;
+  --surface: 255 255 255;
+  --raised: 242 245 248;
+  --line: 227 232 239;
+  --ink: 21 27 36;
+  --muted: 101 112 130;
+  --faint: 148 158 172;
+  --accent: 70 101 232;
+  --accent-soft: 235 239 255;
+  --danger: 205 58 58;
+  --success: 27 143 85;
+  --warning: 172 116 18;
+  --editor-bg: #ffffff;
+  --keyboard-height: 0px;
+}
+
+.dark {
+  --canvas: 9 12 16;
+  --surface: 16 20 26;
+  --raised: 23 28 35;
+  --line: 39 46 56;
+  --ink: 230 235 242;
+  --muted: 142 152 166;
+  --faint: 94 104 118;
+  --accent: 124 150 255;
+  --accent-soft: 30 39 65;
+  --danger: 245 120 120;
+  --success: 94 199 143;
+  --warning: 236 185 93;
+  --editor-bg: #0d1116;
+}
+
+* {
+  border-color: rgb(var(--line));
+}
+
+html {
+  height: 100%;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overscroll-behavior: none;
+}
+
+body {
+  height: 100%;
+  min-height: 100dvh;
+  background: rgb(var(--canvas));
+  color: rgb(var(--ink));
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overscroll-behavior: none;
+}
+
+#app-root {
+  height: 100dvh;
+  overflow: hidden;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  touch-action: manipulation;
+}
+
+::selection {
+  background: rgb(var(--accent) / 0.24);
+}
+
+@supports (height: 100svh) {
+  .app-shell-height {
+    height: 100svh;
+  }
+}
+
+@media (min-width: 1024px) {
+  .app-shell-height {
+    height: 100dvh;
+  }
+}
+
+/* Scrollbars: roomy enough to grab, hidden for coarse pointers. */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--faint) / 0.32);
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--faint) / 0.55);
+  background-clip: content-box;
+}
+@media (pointer: coarse) {
+  ::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+  }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.cm-editor {
+  height: 100%;
+}
+.cm-editor .cm-scroller {
+  overscroll-behavior: contain;
+}
+
+@layer components {
+  .focus-ring {
+    @apply outline-none focus-visible:ring-2 focus-visible:ring-accent/70 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas;
+  }
+
+  .panel-label {
+    @apply text-[11px] font-semibold uppercase tracking-[0.12em] text-muted;
+  }
+
+  .glass {
+    background: rgb(var(--surface) / 0.82);
+    backdrop-filter: blur(18px) saturate(140%);
+  }
+
+  .touch-target {
+    @apply min-h-11 min-w-11;
+  }
+
+  .markdown {
+    @apply text-[13.5px] leading-relaxed text-ink;
+  }
+  .markdown p {
+    @apply my-2;
+  }
+  .markdown p:first-child {
+    @apply mt-0;
+  }
+  .markdown p:last-child {
+    @apply mb-0;
+  }
+  .markdown h1,
+  .markdown h2,
+  .markdown h3,
+  .markdown h4 {
+    @apply mb-2 mt-4 font-semibold tracking-tight text-ink;
+  }
+  .markdown h1 {
+    @apply text-lg;
+  }
+  .markdown h2 {
+    @apply text-base;
+  }
+  .markdown h3 {
+    @apply text-sm;
+  }
+  .markdown ul {
+    @apply my-2 list-disc space-y-1 pl-5;
+  }
+  .markdown ol {
+    @apply my-2 list-decimal space-y-1 pl-5;
+  }
+  .markdown li > p {
+    @apply my-0;
+  }
+  .markdown a {
+    @apply text-accent underline underline-offset-2;
+  }
+  .markdown blockquote {
+    @apply my-3 border-l-2 border-accent/50 pl-3 text-muted;
+  }
+  .markdown code {
+    @apply rounded bg-raised px-1.5 py-0.5 font-mono text-[0.86em] text-ink;
+  }
+  .markdown pre {
+    @apply my-3 overflow-x-auto rounded-xl border border-line bg-canvas p-3 text-[12px];
+  }
+  .markdown pre code {
+    @apply bg-transparent p-0 text-[12px];
+  }
+  .markdown table {
+    @apply my-3 w-full border-collapse text-left text-xs;
+  }
+  .markdown th,
+  .markdown td {
+    @apply border border-line px-2 py-1.5;
+  }
+  .markdown hr {
+    @apply my-4 border-line;
+  }
+  .markdown strong {
+    @apply font-semibold text-ink;
+  }
+  .markdown img {
+    @apply max-w-full rounded-lg;
+  }
+
+  .diff-add {
+    background: rgba(38, 166, 91, 0.14);
+  }
+  .diff-del {
+    background: rgba(220, 70, 70, 0.13);
+  }
+  .dark .diff-add {
+    background: rgba(56, 190, 122, 0.14);
+  }
+  .dark .diff-del {
+    background: rgba(245, 101, 101, 0.13);
+  }
+
+  .code-scroll {
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+      "Liberation Mono", monospace;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 32px;
+  background: transparent;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: rgb(var(--line));
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 22px;
+  width: 22px;
+  margin-top: -9px;
+  border-radius: 999px;
+  background: rgb(var(--accent));
+  border: 3px solid rgb(var(--surface));
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.25);
+}
+input[type="range"]::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: rgb(var(--line));
+}
+input[type="range"]::-moz-range-thumb {
+  height: 18px;
+  width: 18px;
+  border: 3px solid rgb(var(--surface));
+  border-radius: 999px;
+  background: rgb(var(--accent));
+}
+
+@keyframes sheet-in {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+.animate-sheet-in {
+  animation: sheet-in 200ms cubic-bezier(0.2, 0.8, 0.25, 1) both;
+}
+
+@keyframes toast-in {
+  from {
+    transform: translateY(8px) scale(0.98);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+.animate-toast-in {
+  animation: toast-in 180ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
